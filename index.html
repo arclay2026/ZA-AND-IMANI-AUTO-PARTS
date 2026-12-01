@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-palette="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ZA &amp; Imani Auto Parts</title>
+<meta name="description" content="Headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. WhatsApp us to check fitment and price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top band">
+  <a class="logo" href="#top" aria-label="ZA &amp; Imani Auto Parts, home">
+    <!-- Placeholder logo: replace with the client's final logo -->
+    <svg class="mark" viewBox="0 0 48 32" aria-hidden="true">
+      <path d="M4 8c0-3 2-5 5-5h17c9 0 16 6 18 13-2 7-9 13-18 13H9c-3 0-5-2-5-5z" fill="var(--accent)"/>
+      <path d="M26 9c5 0 9 3 10.5 7C35 20 31 23 26 23" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M10 11h9M10 16h12M10 21h9" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="word"><b>ZA &amp; IMANI</b><small>Auto Parts</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#parts">Parts</a>
+    <a href="#how">How to buy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+</header>
+
+<section class="hero band" id="top">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Headlights, bumpers and body parts for your car</h1>
+      <p>Quality parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. Find your part below, then WhatsApp us to check fitment and price.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#parts">Browse parts</a>
+        <a class="btn btn-ghost wa-general" href="#" target="_blank" rel="noopener">Ask about a part</a>
+      </div>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</section>
+
+<main class="band catalogue" id="parts">
+  <div class="cat-head">
+    <h2>Parts in stock</h2>
+    <p class="muted" id="count"></p>
+  </div>
+  <div class="tools">
+    <div class="chips" id="chips" role="tablist" aria-label="Category"></div>
+    <div class="filters">
+      <label class="sr" for="brand">Car brand</label>
+      <select id="brand"></select>
+      <label class="sr" for="q">Search parts</label>
+      <input id="q" type="search" placeholder="Search, e.g. Polo or X3">
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p><b>No parts match that search.</b></p>
+    <p class="muted">We may still have it. Send us the part name or a photo on WhatsApp.</p>
+    <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+</main>
+
+<section class="band how" id="how">
+  <h2>How to buy</h2>
+  <ol class="steps">
+    <li><b>Find your part</b><span>Browse by category or car brand, or search for your model.</span></li>
+    <li><b>WhatsApp us</b><span>Tap the button on the part. Add your car's year or VIN so we can confirm it fits.</span></li>
+    <li><b>Get your part</b><span>We confirm the price and arrange collection or delivery with you.</span></li>
+  </ol>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="contact-in">
+    <div>
+      <h2>Can't see your part?</h2>
+      <p>New stock comes in all the time. Send us your car's make, model and year, or a photo of the part you need, and we'll check for you.</p>
+      <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <dl class="info" id="info"></dl>
+  </div>
+</section>
+
+<footer class="band foot">
+  <span>© <span id="yr"></span> ZA &amp; Imani Auto Parts</span>
+  <span class="muted">Contact details shown are samples until the client's are added.</span>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="m-brand">
+  <div class="m-gallery">
+    <div class="m-track" id="m-track" tabindex="0" aria-label="Photos"></div>
+    <button class="m-nav prev" id="m-prev" aria-label="Previous photo">‹</button>
+    <button class="m-nav next" id="m-next" aria-label="Next photo">›</button>
+  </div>
+  <div class="m-body">
+    <p class="m-cat" id="m-cat"></p>
+    <h3 id="m-brand"></h3>
+    <p class="model" id="m-model"></p>
+    <p id="m-text"></p>
+    <p class="note" id="m-note"></p>
+    <a class="btn btn-accent" id="m-wa" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+    <p class="muted small" id="m-phone"></p>
+  </div>
+  <button class="m-close" id="m-close" aria-label="Close">×</button>
+</dialog>
+
+<!-- Colour preview: remove this block once the client picks a palette -->
+<div class="palette" role="group" aria-label="Colour options">
+  <span>Colour option</span>
+  <button data-p="red" aria-label="Option 1, workshop red"><i style="--c:#d4211c;--d:#16181b"></i>1</button>
+  <button data-p="yellow" aria-label="Option 2, signal yellow"><i style="--c:#ffc20e;--d:#141414"></i>2</button>
+  <button data-p="blue" aria-label="Option 3, xenon blue"><i style="--c:#0a5cff;--d:#0c1524"></i>3</button>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
