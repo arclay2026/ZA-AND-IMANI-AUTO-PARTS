@@ -3,7 +3,7 @@
   -----------------------------------
   To add a part, copy one block and change it.
     id        unique, used in links (letters, numbers, dashes)
-    category  headlights | bumpers | bonnets | front-ends | other
+    category  headlights | bumpers | grilles | bonnets | front-ends | other
     brand     car brand shown in bold under the photo
     model     model and years, shown under the brand
     title     what the part is
@@ -134,6 +134,13 @@ const PRODUCTS = [
     images: ["bmw-x1-lci-headlight.jpg"], check: true
   },
   {
+    id: "vw-led-headlight-2gn", category: "headlights",
+    brand: "Volkswagen", model: "Part no. 2GN 941 036 B",
+    title: "LED headlight (right-hand)",
+    text: "Valeo-made Volkswagen LED headlight for the right-hand side, built in 2022. Send us your VIN and we'll confirm it fits your car.",
+    images: ["vw-led-headlight-2gn-1.jpg", "vw-led-headlight-2gn-2.jpg"], check: true
+  },
+  {
     id: "headlight-unidentified", category: "headlights",
     brand: "Headlight", model: "Ask us about fitment",
     title: "LED headlight",
@@ -168,7 +175,16 @@ const PRODUCTS = [
     brand: "Front bumper & fender", model: "Ask us about fitment",
     title: "Front bumper and fender (black)",
     text: "Black front bumper with matching front fender. Contact us with your vehicle details and we'll confirm fitment.",
-    images: ["front-bumper-and-fender-black.jpg"], check: true
+    images: ["front-bumper-and-fender-black.jpg", "front-bumper-and-fender-black-2.jpg"], check: true
+  },
+
+  // ---------- Grilles ----------
+  {
+    id: "audi-grille", category: "grilles",
+    brand: "Audi", model: "Q-series SUV · ask us about fitment",
+    title: "Front grille with Audi rings",
+    text: "Audi Singleframe front grille with chrome surround, number-plate mount and the four-ring badge.",
+    images: ["audi-grille-1.jpg", "audi-grille-2.jpg"], check: true
   },
 
   // ---------- Front-ends ----------

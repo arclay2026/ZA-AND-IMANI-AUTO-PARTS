@@ -2,11 +2,11 @@
    and the colour preview switcher. Each page then runs its own script. */
 const ZA = (() => {
   const CATS = [
-    ["headlights", "Headlights"], ["bumpers", "Bumpers"],
+    ["headlights", "Headlights"], ["bumpers", "Bumpers"], ["grilles", "Grilles"],
     ["front-ends", "Front-ends"], ["bonnets", "Bonnets"], ["other", "Other parts"]
   ];
   const CAT_NAME = Object.fromEntries(CATS);
-  const BRANDS = ["BMW", "Mercedes-Benz", "Volkswagen", "Land Rover"];
+  const BRANDS = ["BMW", "Mercedes-Benz", "Audi", "Volkswagen", "Land Rover"];
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const isKnown = p => BRANDS.includes(p.brand);
@@ -75,7 +75,7 @@ const ZA = (() => {
       <div class="foot-grid">
         <div class="foot-about">
           <a class="logo" href="./">${LOGO}</a>
-          <p>Headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Volkswagen and Land Rover.</p>
+          <p>Headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Audi, Volkswagen and Land Rover.</p>
         </div>
         <div><h4>Parts</h4>${CATS.filter(([k]) => count(p => p.category === k)).map(([k, l]) => `<a href="parts.html#${k}">${l}</a>`).join("")}</div>
         <div><h4>Company</h4><a href="about.html">About us</a><a href="contact.html">Contact</a><a href="parts.html">All parts</a></div>

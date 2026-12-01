@@ -104,9 +104,9 @@ a{color:inherit}
 .crumbs a:hover{text-decoration:underline}
 
 /* Home: categories and brands */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .cat{position:relative;display:block;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:#fff;background:#000}
-.cat img{aspect-ratio:4/3;object-fit:cover;width:100%;opacity:.8;transition:transform .3s,opacity .3s}
+.cat img{aspect-ratio:16/9;object-fit:cover;width:100%;opacity:.8;transition:transform .3s,opacity .3s}
 .cat:hover img{transform:scale(1.04);opacity:.65}
 .cat span{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgb(0 0 0/.8));display:grid}
 .cat b{font:700 26px/1 "Barlow Condensed",sans-serif}

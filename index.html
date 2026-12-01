@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>ZA &amp; Imani Auto Parts</title>
-<meta name="description" content="Headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. WhatsApp us to check fitment and price.">
+<meta name="description" content="Headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Audi, Volkswagen and Land Rover. WhatsApp us to check fitment and price.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
   <div class="hero-in">
     <div class="hero-copy">
       <h1>Headlights, bumpers and body parts for your car</h1>
-      <p>Quality parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. Find your part, then WhatsApp us to check fitment and price.</p>
+      <p>Quality parts for BMW, Mercedes-Benz, Audi, Volkswagen and Land Rover. Find your part, then WhatsApp us to check fitment and price.</p>
       <div class="hero-cta">
         <a class="btn btn-accent" href="parts.html">Browse all parts</a>
         <a class="btn btn-ghost wa-general" href="#">Ask about a part</a>
@@ -92,7 +92,7 @@
     .map(byId).filter(Boolean).map(p => `<img src="images/thumbs/${esc(p.images[0])}" alt="">`).join("");
 
   // Category tiles: cover photo is the first part in that category
-  const covers = { headlights: "mercedes-c-class-headlight", bumpers: "bmw-2-series-m-sport-bumper", "front-ends": "mercedes-v-class-front-end", bonnets: "bonnet-silver", other: "aluminium-mounting-bracket" };
+  const covers = { headlights: "mercedes-c-class-headlight", bumpers: "bmw-2-series-m-sport-bumper", grilles: "audi-grille", "front-ends": "mercedes-v-class-front-end", bonnets: "bonnet-silver", other: "aluminium-mounting-bracket" };
   $("cats").innerHTML = CATS.map(([k, label]) => {
     const n = count(p => p.category === k);
     if (!n) return "";
