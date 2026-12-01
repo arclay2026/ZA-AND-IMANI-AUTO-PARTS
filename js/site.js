@@ -35,9 +35,30 @@ const ZA = (() => {
       <a class="logo" href="./" aria-label="${esc(SITE.name)}, home">${LOGO}</a>
       <nav class="nav" id="nav" aria-label="Main">
         ${NAV.map(([k, href, label]) => `<a href="${href}"${k === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+        <a class="nav-wa" href="${waLink(generalMsg)}" target="_blank" rel="noopener">WhatsApp us</a>
       </nav>
-      <a class="btn btn-accent" href="${waLink(generalMsg)}" target="_blank" rel="noopener">WhatsApp us</a>
+      <button class="mode-btn" id="mode-btn" aria-label="Switch to dark mode">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-accent top-wa" href="${waLink(generalMsg)}" target="_blank" rel="noopener">WhatsApp us</a>
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>`;
+    // Light / dark mode: light is the default, the choice is remembered
+    const modeBtn = document.getElementById("mode-btn");
+    const setMode = mode => {
+      if (mode === "dark") document.documentElement.dataset.mode = "dark";
+      else delete document.documentElement.dataset.mode;
+      modeBtn.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    };
+    let mode = "light";
+    try { mode = localStorage.getItem("mode") === "dark" ? "dark" : "light"; } catch (e) {}
+    setMode(mode);
+    modeBtn.addEventListener("click", () => {
+      mode = mode === "dark" ? "light" : "dark";
+      setMode(mode);
+      try { localStorage.setItem("mode", mode); } catch (e) {}
+    });
+
     const btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
     btn.addEventListener("click", () => {
       const open = btn.getAttribute("aria-expanded") !== "true";
