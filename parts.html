@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parts | ZA &amp; Imani Auto Parts</title>
+<meta name="description" content="Browse headlights, bumpers, bonnets and front-ends in stock at ZA & Imani Auto Parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="parts">
+<header id="site-header"></header>
+
+<section class="page-head band">
+  <div>
+    <p class="crumbs"><a href="./">Home</a> / <span id="crumb">Parts</span></p>
+    <h1 id="title">All parts</h1>
+    <p id="count"></p>
+  </div>
+</section>
+
+<main class="band">
+  <div class="tools">
+    <div class="chips" id="chips" role="tablist" aria-label="Category"></div>
+    <div class="filters">
+      <label class="sr" for="brand">Car brand</label>
+      <select id="brand"></select>
+      <label class="sr" for="q">Search parts</label>
+      <input id="q" type="search" placeholder="Search, e.g. Polo or X3">
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <p><b>No parts match that search.</b></p>
+    <p class="muted">We may still have it. Send us the part name or a photo on WhatsApp.</p>
+    <a class="btn btn-accent wa-general" href="#">WhatsApp us</a>
+  </div>
+</main>
+
+<section class="band cta">
+  <div class="cta-in">
+    <div>
+      <h2>Can't see your part?</h2>
+      <p>Send us your car's make, model and year, or a photo of the part, and we'll check our stock for you.</p>
+    </div>
+    <div class="cta-btns"><a class="btn btn-accent wa-general" href="#">WhatsApp us</a></div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const { esc, CATS, CAT_NAME, BRANDS, slug, isKnown, count, card } = ZA;
+  const $ = id => document.getElementById(id);
+  const BRAND_BY_SLUG = Object.fromEntries(BRANDS.map(b => [slug(b), b]));
+  const state = { cat: "all", brand: "all", q: "" };
+
+  // The address hash picks a category (#headlights) or a brand (#bmw)
+  const readHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    state.cat = CAT_NAME[h] ? h : "all";
+    state.brand = BRAND_BY_SLUG[h] ? BRAND_BY_SLUG[h] : (CAT_NAME[h] ? state.brand : "all");
+    $("brand").value = state.brand;
+  };
+
+  $("brand").innerHTML = `<option value="all">All car brands</option>` +
+    BRANDS.filter(b => count(p => p.brand === b)).map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("") +
+    `<option value="other">Other / ask us</option>`;
+
+  const renderChips = () => {
+    $("chips").innerHTML = [["all", "All parts"], ...CATS].map(([k, label]) => {
+      const n = k === "all" ? PRODUCTS.length : count(p => p.category === k);
+      return n ? `<button class="chip" role="tab" data-cat="${k}" aria-selected="${state.cat === k}">${esc(label)}<span>${n}</span></button>` : "";
+    }).join("");
+  };
+
+  const matches = p => {
+    if (state.cat !== "all" && p.category !== state.cat) return false;
+    if (state.brand === "other" && isKnown(p)) return false;
+    if (!["all", "other"].includes(state.brand) && p.brand !== state.brand) return false;
+    if (state.q) {
+      const hay = [p.brand, p.model, p.title, p.text, CAT_NAME[p.category]].join(" ").toLowerCase();
+      return state.q.split(/\s+/).every(w => hay.includes(w));
+    }
+    return true;
+  };
+
+  const render = () => {
+    const list = PRODUCTS.filter(matches);
+    const heading = state.cat !== "all" ? CAT_NAME[state.cat] : (!["all", "other"].includes(state.brand) ? `${state.brand} parts` : "All parts");
+    $("title").textContent = heading;
+    $("crumb").textContent = heading;
+    document.title = `${heading} | ${SITE.name}`;
+    $("count").textContent = `${list.length} ${list.length === 1 ? "part" : "parts"} in stock`;
+    $("grid").innerHTML = list.map(card).join("");
+    $("empty").hidden = list.length > 0;
+    renderChips();
+  };
+
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    history.replaceState(null, "", state.cat === "all" ? location.pathname : "#" + state.cat);
+    render();
+  });
+  $("brand").addEventListener("change", e => { state.brand = e.target.value; render(); });
+  $("q").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); render(); });
+  addEventListener("hashchange", () => { readHash(); render(); });
+
+  readHash();
+  render();
+}
+</script>
+</body>
+</html>

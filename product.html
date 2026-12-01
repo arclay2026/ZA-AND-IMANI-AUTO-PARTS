@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Part | ZA &amp; Imani Auto Parts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="parts">
+<header id="site-header"></header>
+
+<main class="band product" id="product">
+  <p class="crumbs"><a href="./">Home</a> / <a href="parts.html">Parts</a> / <a id="crumb-cat" href="parts.html"></a></p>
+  <div class="p-grid">
+    <div class="p-gallery">
+      <div class="p-main">
+        <div class="p-track" id="track" tabindex="0" aria-label="Photos"></div>
+        <button class="p-nav prev" id="prev" aria-label="Previous photo">‹</button>
+        <button class="p-nav next" id="next" aria-label="Next photo">›</button>
+      </div>
+      <div class="p-thumbs" id="thumbs"></div>
+    </div>
+    <div class="p-info">
+      <p class="p-cat" id="cat"></p>
+      <h1 id="brand"></h1>
+      <p class="p-model" id="model"></p>
+      <p class="p-title" id="ptitle"></p>
+      <p class="p-text" id="text"></p>
+      <p class="note" id="note"></p>
+      <div class="p-btns">
+        <a class="btn btn-accent" id="wa" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn btn-line" href="parts.html">Back to parts</a>
+      </div>
+      <dl class="p-facts" id="facts"></dl>
+    </div>
+  </div>
+</main>
+
+<main class="band notfound" id="notfound" hidden>
+  <h1>Part not found</h1>
+  <p>This part may have been sold. Browse what's in stock, or ask us on WhatsApp.</p>
+  <div class="p-btns"><a class="btn btn-accent" href="parts.html">Browse parts</a><a class="btn btn-line wa-general" href="#">WhatsApp us</a></div>
+</main>
+
+<section class="band related" id="related-band">
+  <div class="sec-head"><h2 id="related-title">Related parts</h2><a class="more" href="parts.html">All parts →</a></div>
+  <div class="grid" id="related"></div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const { esc, CAT_NAME, fullName, waLink, partMsg, isKnown, card } = ZA;
+  const $ = id => document.getElementById(id);
+  const track = $("track");
+
+  const show = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const p = PRODUCTS.find(x => x.id === id);
+    $("product").hidden = !p;
+    $("notfound").hidden = !!p;
+    if (!p) {
+      $("related-title").textContent = "Parts in stock";
+      $("related").innerHTML = PRODUCTS.slice(0, 4).map(card).join("");
+      return;
+    }
+    document.title = `${fullName(p)} | ${SITE.name}`;
+    $("crumb-cat").textContent = CAT_NAME[p.category];
+    $("crumb-cat").href = `parts.html#${p.category}`;
+    track.innerHTML = p.images.map((src, i) =>
+      `<img src="images/products/${esc(src)}" alt="${esc(fullName(p))}, photo ${i + 1} of ${p.images.length}">`).join("");
+    $("thumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) =>
+      `<button data-i="${i}" aria-label="Show photo ${i + 1}"${i ? "" : ' aria-current="true"'}><img src="images/thumbs/${esc(src)}" alt=""></button>`).join("") : "";
+    $("prev").hidden = $("next").hidden = p.images.length < 2;
+    track.scrollLeft = 0;
+    $("cat").textContent = CAT_NAME[p.category];
+    $("brand").textContent = p.brand;
+    $("model").textContent = p.model;
+    $("ptitle").textContent = p.title;
+    $("text").textContent = p.text;
+    $("note").textContent = p.note || SITE.defaultNote;
+    $("wa").href = waLink(partMsg(p));
+    $("facts").innerHTML = [
+      ["Part", p.title], ["Fits", isKnown(p) ? `${p.brand} ${p.model}` : "Ask us"],
+      ["Reference", p.id], ["Phone", SITE.phoneDisplay]
+    ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+    // Related: same brand first, then same category
+    const others = PRODUCTS.filter(x => x.id !== p.id);
+    const sameBrand = others.filter(x => isKnown(p) && x.brand === p.brand);
+    const related = [...sameBrand, ...others.filter(x => x.category === p.category)]
+      .filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
+    $("related-title").textContent = sameBrand.length >= 2 ? `More ${p.brand} parts` : "You may also need";
+    $("related").innerHTML = related.map(card).join("");
+    scrollTo(0, 0);
+  };
+
+  const go = i => {
+    const n = track.children.length;
+    i = Math.max(0, Math.min(n - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+  };
+  const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  $("prev").addEventListener("click", () => go(current() - 1));
+  $("next").addEventListener("click", () => go(current() + 1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") go(current() - 1);
+    if (e.key === "ArrowRight") go(current() + 1);
+  });
+  track.addEventListener("scroll", () => {
+    const i = current();
+    $("thumbs").querySelectorAll("button").forEach(b => b.toggleAttribute("aria-current", +b.dataset.i === i));
+  }, { passive: true });
+  $("thumbs").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); });
+  addEventListener("hashchange", show);
+  show();
+}
+</script>
+</body>
+</html>

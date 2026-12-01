@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About us | ZA &amp; Imani Auto Parts</title>
+<meta name="description" content="ZA & Imani Auto Parts supplies headlights, bumpers, bonnets and body parts for BMW, Mercedes-Benz, Volkswagen and Land Rover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<header id="site-header"></header>
+
+<section class="page-head band">
+  <div>
+    <p class="crumbs"><a href="./">Home</a> / About us</p>
+    <h1>About us</h1>
+    <p>Quality body and lighting parts for German and British cars.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="about-grid">
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>ZA &amp; Imani Auto Parts supplies headlights, bumpers, bonnets and complete front-ends for BMW, Mercedes-Benz, Volkswagen and Land Rover vehicles.</p>
+      <p>Whether you're repairing accident damage or upgrading to LED lights, we help you find the right part for your car and confirm it fits before you buy.</p>
+      <p>Every part on this site is photographed from our own stock, so what you see is what you get.</p>
+      <a class="btn btn-accent" href="parts.html">Browse our parts</a>
+    </div>
+    <div class="about-photos" id="photos" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band how">
+  <h2>Why buy from us</h2>
+  <ul class="why">
+    <li><b>Real photos</b><span>Every listing shows the actual part we have in stock.</span></li>
+    <li><b>Fitment checked</b><span>Send us your car's year or VIN and we'll confirm the part fits before you pay.</span></li>
+    <li><b>Quick answers</b><span>Ask about any part on WhatsApp and get a price and availability straight away.</span></li>
+  </ul>
+</section>
+
+<section class="band">
+  <div class="sec-head"><h2>What we stock</h2><a class="more" href="parts.html">All parts →</a></div>
+  <div class="stock" id="stock-cats"></div>
+  <div class="stock" id="stock-brands"></div>
+</section>
+
+<section class="band cta">
+  <div class="cta-in">
+    <div>
+      <h2>Looking for a specific part?</h2>
+      <p>Tell us your car's make, model and year and we'll check for you.</p>
+    </div>
+    <div class="cta-btns"><a class="btn btn-accent wa-general" href="#">WhatsApp us</a><a class="btn btn-ghost" href="contact.html">Contact details</a></div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const { esc, CATS, BRANDS, slug, count } = ZA;
+  const pick = ["range-rover-sport-headlight", "bmw-1-series-f40-m-sport-bumper", "mercedes-v-class-front-end"]
+    .map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  document.getElementById("photos").innerHTML = pick.map(p => `<img src="images/thumbs/${esc(p.images[0])}" alt="">`).join("");
+  const tiles = rows => rows.filter(r => r[1]).map(([l, n, href]) =>
+    `<a href="${href}"><b>${esc(n)}</b><span>${esc(l)}</span></a>`).join("");
+  document.getElementById("stock-cats").innerHTML = tiles(CATS.map(([k, l]) => [l, count(p => p.category === k), `parts.html#${k}`]));
+  document.getElementById("stock-brands").innerHTML = tiles(BRANDS.map(b => [`${b} parts`, count(p => p.brand === b), `parts.html#${slug(b)}`]));
+}
+</script>
+</body>
+</html>

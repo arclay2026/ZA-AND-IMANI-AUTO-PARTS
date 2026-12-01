@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-palette="red">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,34 +11,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
+<header id="site-header"></header>
 
-<header class="top band">
-  <a class="logo" href="#top" aria-label="ZA &amp; Imani Auto Parts, home">
-    <!-- Placeholder logo: replace with the client's final logo -->
-    <svg class="mark" viewBox="0 0 48 32" aria-hidden="true">
-      <path d="M4 8c0-3 2-5 5-5h17c9 0 16 6 18 13-2 7-9 13-18 13H9c-3 0-5-2-5-5z" fill="var(--accent)"/>
-      <path d="M26 9c5 0 9 3 10.5 7C35 20 31 23 26 23" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M10 11h9M10 16h12M10 21h9" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-    <span class="word"><b>ZA &amp; IMANI</b><small>Auto Parts</small></span>
-  </a>
-  <nav class="nav" aria-label="Main">
-    <a href="#parts">Parts</a>
-    <a href="#how">How to buy</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
-</header>
-
-<section class="hero band" id="top">
+<section class="hero band">
   <div class="hero-in">
     <div class="hero-copy">
       <h1>Headlights, bumpers and body parts for your car</h1>
-      <p>Quality parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. Find your part below, then WhatsApp us to check fitment and price.</p>
+      <p>Quality parts for BMW, Mercedes-Benz, Volkswagen and Land Rover. Find your part, then WhatsApp us to check fitment and price.</p>
       <div class="hero-cta">
-        <a class="btn btn-accent" href="#parts">Browse parts</a>
-        <a class="btn btn-ghost wa-general" href="#" target="_blank" rel="noopener">Ask about a part</a>
+        <a class="btn btn-accent" href="parts.html">Browse all parts</a>
+        <a class="btn btn-ghost wa-general" href="#">Ask about a part</a>
       </div>
     </div>
     <dl class="stats" id="stats"></dl>
@@ -46,29 +29,28 @@
   <div class="strip" id="strip" aria-hidden="true"></div>
 </section>
 
-<main class="band catalogue" id="parts">
-  <div class="cat-head">
-    <h2>Parts in stock</h2>
-    <p class="muted" id="count"></p>
+<section class="band after-strip">
+  <div class="sec-head">
+    <h2>Shop by category</h2>
+    <a class="more" href="parts.html">All parts →</a>
   </div>
-  <div class="tools">
-    <div class="chips" id="chips" role="tablist" aria-label="Category"></div>
-    <div class="filters">
-      <label class="sr" for="brand">Car brand</label>
-      <select id="brand"></select>
-      <label class="sr" for="q">Search parts</label>
-      <input id="q" type="search" placeholder="Search, e.g. Polo or X3">
-    </div>
-  </div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>
-    <p><b>No parts match that search.</b></p>
-    <p class="muted">We may still have it. Send us the part name or a photo on WhatsApp.</p>
-    <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
-  </div>
-</main>
+  <div class="cats" id="cats"></div>
+</section>
 
-<section class="band how" id="how">
+<section class="band brands-band">
+  <div class="sec-head"><h2>Shop by car brand</h2></div>
+  <div class="brands" id="brands"></div>
+</section>
+
+<section class="band">
+  <div class="sec-head">
+    <h2>Latest parts</h2>
+    <a class="more" href="parts.html">View all parts →</a>
+  </div>
+  <div class="grid" id="latest"></div>
+</section>
+
+<section class="band how">
   <h2>How to buy</h2>
   <ol class="steps">
     <li><b>Find your part</b><span>Browse by category or car brand, or search for your model.</span></li>
@@ -77,49 +59,56 @@
   </ol>
 </section>
 
-<section class="band contact" id="contact">
-  <div class="contact-in">
+<section class="band cta">
+  <div class="cta-in">
     <div>
       <h2>Can't see your part?</h2>
-      <p>New stock comes in all the time. Send us your car's make, model and year, or a photo of the part you need, and we'll check for you.</p>
-      <a class="btn btn-accent wa-general" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+      <p>New stock comes in all the time. Send us your car's make, model and year, or a photo of the part, and we'll check for you.</p>
     </div>
-    <dl class="info" id="info"></dl>
+    <div class="cta-btns">
+      <a class="btn btn-accent wa-general" href="#">WhatsApp us</a>
+      <a class="btn btn-ghost" href="contact.html">Contact details</a>
+    </div>
   </div>
 </section>
 
-<footer class="band foot">
-  <span>© <span id="yr"></span> ZA &amp; Imani Auto Parts</span>
-  <span class="muted">Contact details shown are samples until the client's are added.</span>
-</footer>
-
-<dialog class="modal" id="modal" aria-labelledby="m-brand">
-  <div class="m-gallery">
-    <div class="m-track" id="m-track" tabindex="0" aria-label="Photos"></div>
-    <button class="m-nav prev" id="m-prev" aria-label="Previous photo">‹</button>
-    <button class="m-nav next" id="m-next" aria-label="Next photo">›</button>
-  </div>
-  <div class="m-body">
-    <p class="m-cat" id="m-cat"></p>
-    <h3 id="m-brand"></h3>
-    <p class="model" id="m-model"></p>
-    <p id="m-text"></p>
-    <p class="note" id="m-note"></p>
-    <a class="btn btn-accent" id="m-wa" href="#" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-    <p class="muted small" id="m-phone"></p>
-  </div>
-  <button class="m-close" id="m-close" aria-label="Close">×</button>
-</dialog>
-
-<!-- Colour preview: remove this block once the client picks a palette -->
-<div class="palette" role="group" aria-label="Colour options">
-  <span>Colour option</span>
-  <button data-p="red" aria-label="Option 1, workshop red"><i style="--c:#d4211c;--d:#16181b"></i>1</button>
-  <button data-p="yellow" aria-label="Option 2, signal yellow"><i style="--c:#ffc20e;--d:#141414"></i>2</button>
-  <button data-p="blue" aria-label="Option 3, xenon blue"><i style="--c:#0a5cff;--d:#0c1524"></i>3</button>
-</div>
+<footer id="site-footer"></footer>
 
 <script src="js/products.js"></script>
-<script src="js/main.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const { esc, CATS, BRANDS, slug, count, card } = ZA;
+  const $ = id => document.getElementById(id);
+
+  $("stats").innerHTML = [
+    ["Parts in stock", PRODUCTS.length], ["Headlights", count(p => p.category === "headlights")],
+    ["Car brands", BRANDS.filter(b => count(p => p.brand === b)).length], ["Categories", CATS.filter(([k]) => count(p => p.category === k)).length]
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+
+  const byId = id => PRODUCTS.find(p => p.id === id);
+  $("strip").innerHTML = ["range-rover-sport-headlight", "mercedes-gle-headlights", "bmw-1-series-f40-m-sport-bumper", "vw-polo-gti-headlight"]
+    .map(byId).filter(Boolean).map(p => `<img src="images/thumbs/${esc(p.images[0])}" alt="">`).join("");
+
+  // Category tiles: cover photo is the first part in that category
+  const covers = { headlights: "mercedes-c-class-headlight", bumpers: "bmw-2-series-m-sport-bumper", "front-ends": "mercedes-v-class-front-end", bonnets: "bonnet-silver", other: "aluminium-mounting-bracket" };
+  $("cats").innerHTML = CATS.map(([k, label]) => {
+    const n = count(p => p.category === k);
+    if (!n) return "";
+    const p = byId(covers[k]) || PRODUCTS.find(x => x.category === k);
+    return `<a class="cat" href="parts.html#${k}">
+      <img src="images/thumbs/${esc(p.images[0])}" alt="" loading="lazy">
+      <span><b>${esc(label)}</b><small>${n} ${n === 1 ? "part" : "parts"}</small></span>
+    </a>`;
+  }).join("");
+
+  $("brands").innerHTML = BRANDS.map(b => {
+    const n = count(p => p.brand === b);
+    return n ? `<a class="brand-tile" href="parts.html#${slug(b)}"><b>${esc(b)}</b><small>${n} ${n === 1 ? "part" : "parts"}</small></a>` : "";
+  }).join("");
+
+  $("latest").innerHTML = PRODUCTS.filter(p => !p.check).slice(0, 8).map(card).join("");
+}
+</script>
 </body>
 </html>

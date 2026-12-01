@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | ZA &amp; Imani Auto Parts</title>
+<meta name="description" content="Contact ZA & Imani Auto Parts on WhatsApp, phone or email to check fitment, price and availability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<header id="site-header"></header>
+
+<section class="page-head band">
+  <div>
+    <p class="crumbs"><a href="./">Home</a> / Contact</p>
+    <h1>Contact us</h1>
+    <p>The quickest way to reach us is WhatsApp. Send a photo or part name and we'll reply with price and availability.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="contact-grid">
+    <form class="enquiry" id="enquiry" novalidate>
+      <h2>Send an enquiry</h2>
+      <p class="muted">Fill this in and it opens WhatsApp with your message ready to send.</p>
+      <label for="f-name">Your name</label>
+      <input id="f-name" autocomplete="name" required>
+      <label for="f-car">Car make, model and year</label>
+      <input id="f-car" placeholder="e.g. BMW X3 2019" required>
+      <label for="f-part">Part you need</label>
+      <input id="f-part" placeholder="e.g. Right-hand headlight" required>
+      <label for="f-msg">Anything else (optional)</label>
+      <textarea id="f-msg" rows="4" placeholder="VIN, part number, condition you're after…"></textarea>
+      <p class="form-err" id="f-err" hidden>Please fill in your name, car and the part you need.</p>
+      <button class="btn btn-accent" type="submit">Continue on WhatsApp</button>
+      <p class="muted small" id="f-ok" hidden>WhatsApp should open in a new tab. If it doesn't, message us on the number shown.</p>
+    </form>
+    <aside class="details">
+      <h2>Our details</h2>
+      <dl class="info-list" id="info"></dl>
+      <div class="p-btns">
+        <a class="btn btn-accent wa-general" href="#">WhatsApp us</a>
+        <a class="btn btn-line" id="call" href="#">Call us</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/products.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const { esc, waLink } = ZA;
+  const $ = id => document.getElementById(id);
+  $("info").innerHTML = [
+    ["WhatsApp", SITE.phoneDisplay], ["Phone", SITE.phoneDisplay], ["Email", SITE.email],
+    ["Address", SITE.address], ["Hours", SITE.hours]
+  ].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  $("call").href = "tel:" + SITE.phoneDisplay.replace(/\s+/g, "");
+
+  $("enquiry").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => $(id).value.trim();
+    const ok = v("f-name") && v("f-car") && v("f-part");
+    $("f-err").hidden = !!ok;
+    if (!ok) return;
+    const msg = `Hi ${SITE.name}, my name is ${v("f-name")}.\nCar: ${v("f-car")}\nPart needed: ${v("f-part")}` + (v("f-msg") ? `\n${v("f-msg")}` : "");
+    const a = document.createElement("a");
+    a.href = waLink(msg); a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("f-ok").hidden = false;
+  });
+}
+</script>
+</body>
+</html>
