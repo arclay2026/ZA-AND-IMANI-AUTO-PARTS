@@ -110,24 +110,6 @@ const ZA = (() => {
   // Any element with .wa-general gets the general WhatsApp link
   document.querySelectorAll(".wa-general").forEach(a => { a.href = waLink(generalMsg); a.target = "_blank"; a.rel = "noopener"; });
 
-  // Colour preview switcher (remove once a palette is chosen)
-  const root = document.documentElement;
-  const sw = document.createElement("div");
-  sw.className = "palette"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Colour options");
-  sw.innerHTML = `<span>Colour option</span>
-    <button data-p="red" aria-label="Option 1, workshop red"><i style="--c:#d4211c;--d:#16181b"></i>1</button>
-    <button data-p="yellow" aria-label="Option 2, signal yellow"><i style="--c:#ffc20e;--d:#141414"></i>2</button>
-    <button data-p="blue" aria-label="Option 3, xenon blue"><i style="--c:#0a5cff;--d:#0c1524"></i>3</button>`;
-  document.body.appendChild(sw);
-  const setPalette = name => {
-    root.dataset.palette = name;
-    sw.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === name));
-    try { localStorage.setItem("palette", name); } catch (e) {}
-  };
-  let saved = "red";
-  try { saved = localStorage.getItem("palette") || "red"; } catch (e) {}
-  setPalette(saved);
-  sw.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) setPalette(b.dataset.p); });
 
   return { CATS, CAT_NAME, BRANDS, slug, esc, isKnown, fullName, waLink, partMsg, generalMsg, count, card };
 })();

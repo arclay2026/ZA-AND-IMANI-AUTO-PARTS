@@ -2,7 +2,7 @@
    IDEA    a well-stocked parts counter: every part photographed and tagged
    PAGES   Home, Parts (catalogue), Product (one part), About, Contact
    PICTURE strip of real stock photos under the hero, then the catalogue grid
-   COLOUR  white ground, near-black band, one accent per palette option
+   COLOUR  white ground, light grey bands (near-black in dark mode), red accent
    TYPE    Barlow Condensed (signage) + Barlow (text)
    LAYOUT  laptop: title left, stock figures right, photo strip, grid of 3-4;
            phone: title, figures, strip, filters, single-column cards */
@@ -25,10 +25,8 @@
 /* Light is the default; the header button sets data-mode="dark" */
 :root[data-mode=dark]{color-scheme:dark}
 
-/* Palette options: pick one, then delete the other two */
-:root,:root[data-palette=red]{--accent:#d4211c;--on-accent:#fff;--accent-text:light-dark(#b3170f,#ff7a6e);--band-dark:#16181b}
-:root[data-palette=yellow]{--accent:#ffc20e;--on-accent:#141414;--accent-text:light-dark(#7a5a00,#ffd34d);--band-dark:#141414}
-:root[data-palette=blue]{--accent:#0a5cff;--on-accent:#fff;--accent-text:light-dark(#0a4fd6,#7aa6ff);--band-dark:#0c1524}
+/* Brand colour: red */
+:root{--accent:#d4211c;--on-accent:#fff;--accent-text:light-dark(#b3170f,#ff7a6e);--band-dark:#16181b}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -233,11 +231,6 @@ input[type=search]{width:min(260px,100%)}
 
 
 
-/* Colour preview switcher (remove after choosing) */
-.palette{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px;box-shadow:0 4px 16px rgb(0 0 0/.15)}
-.palette button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px 0 6px;border-radius:999px;border:1px solid transparent;background:none;color:inherit;font:600 14px Barlow,sans-serif;cursor:pointer}
-.palette button[aria-pressed=true]{border-color:var(--ink)}
-.palette i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--d) 50%,var(--c) 50%)}
 
 @media (max-width:860px){
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -258,7 +251,6 @@ input[type=search]{width:min(260px,100%)}
   .nav .nav-wa{display:block;color:var(--accent-text);font-weight:600}
   .filters{flex-wrap:wrap}
   .filters,.filters select,.filters input{width:100%}
-  .palette>span{display:none}
   .cats,.brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .cat b{font-size:22px}
   .brand-tile{padding:14px}

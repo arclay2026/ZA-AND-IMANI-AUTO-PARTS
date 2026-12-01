@@ -16,7 +16,7 @@ Pages:
 
 Shared files:
 
-- `css/style.css`: styles, including the three colour options (`data-palette` red / yellow / blue)
+- `css/style.css`: styles; the brand colour (red) is `--accent` at the top
 - `js/products.js`: **all products and contact details**; edit this file to add or change parts
 - `js/site.js`: header, menu, footer, product cards and WhatsApp links used by every page
 - `images/products/`: full-size product photos (max 1400px)
@@ -31,6 +31,5 @@ Shared files:
 
 - Replace the sample phone, WhatsApp number, email, address and hours in `SITE` in `js/products.js`.
 - Replace the placeholder logo (the `LOGO` SVG at the top of `js/site.js`).
-- Pick a colour option: keep that palette in `css/style.css`, and delete the colour preview switcher from `js/site.js` and its CSS.
 - Review the About us text with the client.
 - Confirm parts marked `check: true` in `js/products.js` with the client.
