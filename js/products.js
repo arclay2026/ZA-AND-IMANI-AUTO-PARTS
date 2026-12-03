@@ -68,7 +68,7 @@ const PRODUCTS = [
     brand: "Mercedes-Benz", model: "CLS (W218) facelift · 2014–2017",
     title: "Multibeam LED headlight",
     text: "Multibeam LED headlight for the facelifted CLS, with the individually controlled LED strip and double eyebrow light.",
-    images: ["mercedes-cls-headlight.jpg"]
+    images: ["mercedes-cls-headlight.jpg", "mercedes-cls-headlight-2.jpg"]
   },
   {
     id: "mercedes-e-class-headlights", category: "headlights",
@@ -131,7 +131,7 @@ const PRODUCTS = [
     brand: "BMW", model: "X1 (F48) LCI · 2019–2022",
     title: "LED headlight",
     text: "LED headlight for the facelifted X1, with the sharper twin LED daytime running light.",
-    images: ["bmw-x1-lci-headlight.jpg"], check: true
+    images: ["bmw-x1-lci-headlight.jpg", "bmw-x1-lci-headlight-2.jpg"], check: true
   },
   {
     id: "vw-led-headlight-2gn", category: "headlights",
@@ -355,6 +355,34 @@ const PRODUCTS = [
     images: ["headlight-led-angular.jpg"], check: true
   },
 
+  {
+    id: "headlight-led-top-strip", category: "headlights",
+    brand: "Headlight", model: "Ask us about fitment",
+    title: "LED headlight",
+    text: "LED headlight with a full-length LED strip along the top edge and twin LED projectors. Contact us with your vehicle details and we'll confirm fitment.",
+    images: ["headlight-led-top-strip.jpg"], check: true
+  },
+  {
+    id: "headlight-layered-strips", category: "headlights",
+    brand: "Headlight", model: "Ask us about fitment",
+    title: "LED headlight",
+    text: "LED headlight with layered light strips along the top edge and a daytime running light along the bottom. Contact us with your vehicle details and we'll confirm fitment.",
+    images: ["headlight-layered-strips-1.jpg", "headlight-layered-strips-2.jpg"], check: true
+  },
+  {
+    id: "headlight-silver-trim", category: "headlights",
+    brand: "Headlight", model: "Ask us about fitment",
+    title: "Headlight",
+    text: "Headlight with a silver trim strip along one edge and a projector lens. Contact us with your vehicle details and we'll confirm fitment.",
+    images: ["headlight-silver-trim.jpg"], check: true
+  },
+  {
+    id: "headlight-chrome-projector", category: "headlights",
+    brand: "Headlight", model: "Ask us about fitment",
+    title: "Headlight",
+    text: "Headlight with a chrome interior, a round projector lens and a separate lower lamp. Contact us with your vehicle details and we'll confirm fitment.",
+    images: ["headlight-chrome-projector.jpg"], check: true
+  },
   // ---------- Tail lights ----------
   {
     id: "tail-light-red-black", category: "tail-lights",
